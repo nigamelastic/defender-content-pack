@@ -1,0 +1,5 @@
+SYNTHETIC FIXTURE - this is plain text, not a real model file.
+
+Model card: a small text classifier used for documentation examples.
+License: Apache-2.0
+No serialization hooks or process markers are present in this file.

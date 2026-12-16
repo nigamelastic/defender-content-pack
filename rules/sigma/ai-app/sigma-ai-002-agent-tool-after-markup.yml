@@ -1,0 +1,45 @@
+title: Agent tool call after user-supplied markup
+id: sigma-ai-002
+status: experimental
+description: >-
+  Detects agent log events where a sensitive tool (shell, file write, HTTP
+  request or browser) is invoked in the same turn as user input containing
+  markup such as an HTML tag, a Markdown code fence or an instruction-override
+  phrase. Plain language: untrusted text arrived and the agent immediately
+  reached for a powerful tool. Investigate the input and the tool result.
+references:
+  - https://attack.mitre.org/techniques/T1059/
+  - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+author: defender-content-pack contributors
+date: 2026/12/16
+tags:
+  - ai-app
+  - agent
+  - prompt-injection
+  - attack.t1059
+logsource:
+  product: ai_agent
+  category: application
+detection:
+  selection_tool:
+    event.action: agent.tool_call
+    tool.name:
+      - shell
+      - run_command
+      - file_write
+      - http_request
+      - browser
+  selection_untrusted:
+    user_input|contains:
+      - <script
+      - '```'
+      - <!--
+      - ignore previous
+  condition: selection_tool and selection_untrusted
+falsepositives:
+  - A developer asks the agent to run code from a Markdown code block
+  - Documentation or test data containing HTML snippets is processed by the agent
+level: high
+attack:
+  - T1059
+license: DRL-1.1

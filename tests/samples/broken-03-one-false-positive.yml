@@ -1,0 +1,17 @@
+id: sample-rule-001
+title: Sample rule with only one false positive
+description: A synthetic sample used to prove the validator requires two false-positive notes.
+author: defender-content-pack contributors
+date: 2026-12-16
+level: low
+status: experimental
+references:
+  - https://attack.mitre.org/techniques/T1056/
+falsepositives:
+  - Synthetic sample with no real traffic
+tags:
+  - sample
+attack:
+  - T1056
+license: DRL-1.1
+format: sigma

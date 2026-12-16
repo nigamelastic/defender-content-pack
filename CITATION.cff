@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use these detection rules in research or a product, cite this project."
+title: defender-content-pack
+abstract: Ready-to-use detection rules for AI-era applications.
+type: software
+authors:
+  - name: "defender-content-pack contributors"
+version: 0.1.0
+date-released: 2026-12-16
+keywords:
+  - detection engineering
+  - sigma
+  - yara
+  - semgrep
+  - nuclei
+  - ai security

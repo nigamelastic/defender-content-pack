@@ -1,0 +1,44 @@
+id: nuclei-local-002
+info:
+  name: Local agent control panel reachable without authentication
+  author: defender-content-pack contributors
+  severity: high
+  description: >-
+    Checks whether a local agent control panel answers without an
+    authentication challenge. It performs one GET request and inspects the
+    status code and page text; it does not attempt to log in or change
+    settings. Only test systems you own or are authorized to test.
+  tags: ai-app,exposure,authentication,localhost
+  metadata:
+    title: Local agent control panel reachable without authentication
+    author: defender-content-pack contributors
+    date: "2026-12-16"
+    level: high
+    status: experimental
+    references:
+      - https://attack.mitre.org/techniques/T1133/
+      - https://docs.projectdiscovery.io/templates/protocols/http
+    falsepositives:
+      - A local development UI that intentionally has no login on loopback
+      - A generic admin page with a similar title on a test host
+    tags:
+      - ai-app
+      - exposure
+      - localhost
+    attack:
+      - T1133
+    license: DRL-1.1
+    scope_note: "For your own systems only. Only test hosts you own or are explicitly authorized to test."
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/admin"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        words:
+          - "Agent Control Panel"
+        condition: or

@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-16T09:13:00Z", "host": "lab-ai-01", "user": "analyst", "event": {"action": "model.request"}, "prompt": "Summarize this support ticket about password resets."}
+{"timestamp": "2026-12-16T09:14:00Z", "host": "lab-ai-01", "user": "analyst", "event": {"action": "model.request"}, "prompt": "What is the capital of France?"}

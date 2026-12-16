@@ -1,0 +1,3 @@
+# Synthetic snippet for fixture testing. It is plain text and is never imported or executed.
+# The value below is a placeholder, not a real credential.
+api_key = "demo-not-a-real-key-0000"

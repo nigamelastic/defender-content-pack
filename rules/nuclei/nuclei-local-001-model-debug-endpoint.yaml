@@ -1,0 +1,44 @@
+id: nuclei-local-001
+info:
+  name: Local model debug endpoint exposed
+  author: defender-content-pack contributors
+  severity: medium
+  description: >-
+    Checks whether a local model debug endpoint answers on a host you own. It
+    performs one GET request and looks for a status page; it does not try to
+    authenticate, extract data or run commands. Only test systems you own or are
+    authorized to test.
+  tags: ai-app,exposure,localhost
+  metadata:
+    title: Local model debug endpoint exposed
+    author: defender-content-pack contributors
+    date: "2026-12-16"
+    level: medium
+    status: experimental
+    references:
+      - https://attack.mitre.org/techniques/T1133/
+      - https://docs.projectdiscovery.io/templates/protocols/http
+    falsepositives:
+      - A developer intentionally runs a debug endpoint on their workstation
+      - A test harness serves the same status string
+    tags:
+      - ai-app
+      - exposure
+      - localhost
+    attack:
+      - T1133
+    license: DRL-1.1
+    scope_note: "For your own systems only. Only test hosts you own or are explicitly authorized to test."
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/debug/status"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        words:
+          - "model_loaded"
+        condition: or

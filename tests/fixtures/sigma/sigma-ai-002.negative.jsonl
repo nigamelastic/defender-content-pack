@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-16T10:02:00Z", "host": "lab-agent-01", "user": "developer", "event": {"action": "agent.tool_call"}, "tool": {"name": "search"}, "user_input": "Find docs for <script> tags."}
+{"timestamp": "2026-12-16T10:03:00Z", "host": "lab-agent-01", "user": "developer", "event": {"action": "agent.tool_call"}, "tool": {"name": "shell"}, "user_input": "Run the unit tests."}

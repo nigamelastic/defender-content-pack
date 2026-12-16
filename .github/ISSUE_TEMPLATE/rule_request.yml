@@ -1,0 +1,54 @@
+name: Rule request
+description: Suggest a new detection rule or a new topic.
+title: "rule: "
+labels: ["rule-request"]
+body:
+  - type: input
+    id: behavior
+    attributes:
+      label: Behavior to detect
+      description: One behavior, in plain language.
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Preferred format
+      options:
+        - Sigma
+        - Semgrep
+        - YARA
+        - Nuclei (own assets only)
+        - CI check
+        - Not sure
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Who is exposed, and what goes wrong if nobody detects it?
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Synthetic sample
+      description: A fake log line or code snippet. Inert, with fictional hosts and users.
+  - type: input
+    id: reference
+    attributes:
+      label: Reference
+      description: Official documentation, ATT&CK page or vendor advisory URL.
+  - type: input
+    id: attack
+    attributes:
+      label: Suggested ATT&CK ID
+      description: Optional, for example T1056.
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Safety
+      options:
+        - label: This request targets no third-party system and contains no real credentials or customer data.
+          required: true

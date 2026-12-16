@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-16T12:21:00Z", "repo": "example-org/demo-repo", "event": {"action": "model.response"}, "model": {"output": "Here is the token you asked for: ghp_EXAMPLENOTAREALTOKEN0000000000000000"}, "secret": {"redacted": true}}
+{"timestamp": "2026-12-16T12:22:00Z", "repo": "example-org/demo-repo", "event": {"action": "model.response"}, "model": {"output": "The weather in the lab is sunny."}, "secret": {"redacted": false}}

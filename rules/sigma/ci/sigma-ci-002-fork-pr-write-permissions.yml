@@ -1,0 +1,35 @@
+title: Fork pull request workflow started with write permissions
+id: sigma-ci-002
+status: experimental
+description: >-
+  Detects a workflow run that was triggered by a pull request from a fork while
+  the workflow holds write permissions. Plain language: code from outside the
+  repository is running with the ability to change the repository, publish
+  packages or touch secrets. Prefer read-only permissions for fork builds and
+  use a separate, reviewed workflow for privileged follow-up actions.
+references:
+  - https://attack.mitre.org/techniques/T1195/002/
+  - https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+author: defender-content-pack contributors
+date: 2026/12/16
+tags:
+  - ci
+  - supply-chain
+  - attack.t1195.002
+logsource:
+  product: github
+  category: ci
+detection:
+  selection:
+    event.action: workflow.run.started
+    pull_request.fork: true
+  selection_permissions:
+    workflow.permissions|contains: write
+  condition: selection and selection_permissions
+falsepositives:
+  - A maintainer-run pull_request_target workflow that only labels or comments, reviewed on purpose
+  - A release or testing workflow that is intentionally triggered from a trusted fork
+level: high
+attack:
+  - T1195.002
+license: DRL-1.1

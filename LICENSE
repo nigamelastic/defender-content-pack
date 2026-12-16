@@ -1,0 +1,17 @@
+# License
+
+This repository ships three kinds of material under three licenses. The full
+license texts are in [`LICENSES/`](LICENSES/).
+
+| Material | Paths | License | Full text |
+|---|---|---|---|
+| Detection rules and rule fixtures | `rules/`, `tests/fixtures/` | Detection Rule License 1.1 | [`LICENSES/DRL-1.1.txt`](LICENSES/DRL-1.1.txt) |
+| Tooling | `src/`, `tests/*.py`, `schema/`, `pyproject.toml` | Apache License 2.0 | [`LICENSES/Apache-2.0.txt`](LICENSES/Apache-2.0.txt) |
+| Documentation | `README.md`, `docs/`, `CONTRIBUTING.md`, `GOVERNANCE.md`, `MAINTAINERS.md`, `CHANGELOG.md`, `SUPPORT.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md` | CC-BY-4.0 | [`LICENSES/CC-BY-4.0.txt`](LICENSES/CC-BY-4.0.txt) |
+
+Each rule also records its license in its metadata (`license: DRL-1.1`). The
+Detection Rule License is published by SigmaHQ as DRL 1.1.
+
+If you redistribute a rule or a modified rule set, keep the notices that the
+Detection Rule License requires. Attribution for documentation should credit
+"defender-content-pack contributors".

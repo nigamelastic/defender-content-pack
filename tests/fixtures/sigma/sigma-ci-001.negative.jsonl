@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-16T12:01:00Z", "repo": "example-org/demo-repo", "run_id": 1002, "event": {"action": "workflow.step.completed"}, "step": {"name": "Trivy dependency scan"}, "continue_on_error": false}
+{"timestamp": "2026-12-16T12:02:00Z", "repo": "example-org/demo-repo", "run_id": 1003, "event": {"action": "workflow.step.completed"}, "step": {"name": "Upload coverage report"}, "continue_on_error": true}

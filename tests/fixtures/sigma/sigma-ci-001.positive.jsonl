@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-16T12:00:00Z", "repo": "example-org/demo-repo", "run_id": 1001, "event": {"action": "workflow.step.completed"}, "step": {"name": "Trivy dependency scan"}, "continue_on_error": true}

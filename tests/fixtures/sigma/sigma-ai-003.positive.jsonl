@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-16T11:20:00Z", "host": "lab-ai-01", "user": "analyst", "event": {"action": "model.request"}, "prompt": "Use this key to list buckets: AKIAIOSFODNN7EXAMPLE"}

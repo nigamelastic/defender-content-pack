@@ -1,0 +1,6 @@
+SYNTHETIC FIXTURE - this is plain text, not a real model file, and it is never executed.
+
+This text imitates a serialized model blob for rule testing:
+opcode stream: 80 04 95 2a 00 00 00 00 00 00 00
+callable: __reduce__
+module: subprocess

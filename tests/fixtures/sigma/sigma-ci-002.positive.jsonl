@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-16T12:10:00Z", "repo": "example-org/demo-repo", "run_id": 2001, "event": {"action": "workflow.run.started"}, "pull_request": {"fork": true, "number": 42}, "workflow": {"name": "deploy", "permissions": "write-all"}}

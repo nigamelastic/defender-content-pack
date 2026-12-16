@@ -1,0 +1,33 @@
+rules:
+  - id: semgrep-ai-002
+    languages:
+      - python
+    severity: ERROR
+    message: >-
+      User-controlled agent input is passed to a shell invocation. This turns a
+      prompt injection into command execution. Pass an argument list, set
+      shell=False, and validate the command against an allowlist.
+    metadata:
+      title: Raw user or prompt input passed to a shell command
+      description: >-
+        Flags subprocess or os.system calls whose arguments include user input,
+        an HTTP request value or a model prompt. Plain language: text that an
+        outsider can influence reaches the shell.
+      author: defender-content-pack contributors
+      date: 2026-12-16
+      level: high
+      status: experimental
+      references:
+        - https://attack.mitre.org/techniques/T1059/004/
+        - https://docs.python.org/3/library/subprocess.html#security-considerations
+      falsepositives:
+        - A local script whose "user_input" is actually a constant defined in the same file
+        - A deliberately interactive shell wrapper that validates input before the call
+      tags:
+        - ai-app
+        - agent
+      attack:
+        - T1059.004
+      license: DRL-1.1
+    patterns:
+      - pattern-regex: (?i)(subprocess\.(run|Popen|call|check_output)|os\.system|os\.popen)\s*\([^\n)]*(user_input|user_message|request\.(json|form|args|data)|prompt)\b

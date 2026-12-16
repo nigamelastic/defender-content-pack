@@ -1,0 +1,1 @@
+{"timestamp": "2026-12-16T10:01:00Z", "host": "lab-agent-01", "user": "developer", "event": {"action": "agent.tool_call"}, "tool": {"name": "shell"}, "user_input": "Run this snippet:\n```\nwhoami\n```"}

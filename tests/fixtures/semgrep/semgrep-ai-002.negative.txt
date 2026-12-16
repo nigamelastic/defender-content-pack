@@ -1,0 +1,3 @@
+# Synthetic snippet for fixture testing. It is plain text and is never imported or executed.
+subprocess.run(["git", "status"], check=True)
+os.system("date")

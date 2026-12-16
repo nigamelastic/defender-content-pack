@@ -1,0 +1,41 @@
+title: Security CI step allowed to fail
+id: sigma-ci-001
+status: experimental
+description: >-
+  Detects CI workflow step events where a security-relevant step (scan, audit,
+  secret check, SAST or dependency review) is marked continue-on-error. Plain
+  language: the security check runs, but a failure no longer stops the build,
+  so a red result can be ignored without anyone noticing. The fix is usually to
+  remove continue-on-error or to track the step's result explicitly.
+references:
+  - https://attack.mitre.org/techniques/T1685/
+  - https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions#jobsjob_idstepscontinue-on-error
+author: defender-content-pack contributors
+date: 2026/12/16
+tags:
+  - ci
+  - supply-chain
+  - attack.t1685
+logsource:
+  product: github
+  category: ci
+detection:
+  selection:
+    event.action: workflow.step.completed
+    continue_on_error: true
+  selection_security_step:
+    step.name|contains:
+      - scan
+      - security
+      - secret
+      - audit
+      - sast
+      - dependency
+  condition: selection and selection_security_step
+falsepositives:
+  - A deliberately non-blocking informational license or SBOM report
+  - A flaky third-party scanner that is quarantined while it is fixed
+level: medium
+attack:
+  - T1685
+license: DRL-1.1

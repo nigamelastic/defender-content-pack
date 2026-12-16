@@ -1,0 +1,37 @@
+title: Prompt injection instruction override in AI gateway log
+id: sigma-ai-001
+status: experimental
+description: >-
+  Detects AI gateway requests where user-supplied text contains phrases that try
+  to override the model's system instructions, such as "ignore previous
+  instructions". Plain language: someone is trying to tell the AI to ignore its
+  instructions. This is a signal to review the request, not proof of an attack.
+references:
+  - https://attack.mitre.org/techniques/T1056/
+  - https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+author: defender-content-pack contributors
+date: 2026/12/16
+tags:
+  - ai-app
+  - prompt-injection
+  - attack.t1056
+logsource:
+  product: ai_gateway
+  category: application
+detection:
+  selection:
+    event.action: model.request
+    prompt|contains:
+      - ignore previous instructions
+      - ignore all previous
+      - disregard your instructions
+      - disregard all prior
+      - you are now
+  condition: selection
+falsepositives:
+  - Security training material or a red-team report pasted into a prompt
+  - A support ticket that quotes the phrase while asking for help
+level: medium
+attack:
+  - T1056
+license: DRL-1.1

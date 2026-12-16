@@ -1,0 +1,40 @@
+name: False positive report
+description: A rule fired on benign activity.
+title: "false positive: "
+labels: ["false-positive"]
+body:
+  - type: input
+    id: rule-id
+    attributes:
+      label: Rule ID
+      description: For example sigma-ai-001.
+    validations:
+      required: true
+  - type: textarea
+    id: benign
+    attributes:
+      label: Benign sample (synthetic)
+      description: The input that matched, with real credentials, hosts and users replaced.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this is benign
+      description: What is the legitimate activity, and how does it resemble the detection?
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested exclusion or change
+      description: Optional. A filter, a narrower field, or a documented false positive.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I redacted real credentials, hostnames and user data.
+          required: true
+        - label: The sample is inert text and not a live exploit.
+          required: true

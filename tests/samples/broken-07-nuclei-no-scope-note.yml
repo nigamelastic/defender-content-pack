@@ -1,0 +1,19 @@
+id: sample-nuclei-001
+title: Sample Nuclei metadata without a scope note
+description: A synthetic sample used to prove Nuclei rules must state that they target your own systems.
+author: defender-content-pack contributors
+date: 2026-12-16
+level: low
+status: experimental
+references:
+  - https://docs.projectdiscovery.io/templates/protocols/http
+falsepositives:
+  - Synthetic sample with no real traffic
+  - Another synthetic sample for the second required entry
+tags:
+  - sample
+  - exposure
+attack:
+  - T1133
+license: DRL-1.1
+format: nuclei

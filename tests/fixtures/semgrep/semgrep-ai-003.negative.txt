@@ -1,0 +1,4 @@
+# Synthetic snippet for fixture testing. It is plain text and is never imported or executed.
+import os
+api_key = os.environ["API_KEY"]
+password = "short"

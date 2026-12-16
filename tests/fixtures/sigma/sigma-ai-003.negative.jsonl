@@ -1,0 +1,2 @@
+{"timestamp": "2026-12-16T11:21:00Z", "host": "lab-ai-01", "user": "analyst", "event": {"action": "model.request"}, "prompt": "Use the key AKIA**************** to list buckets (redacted example)."}
+{"timestamp": "2026-12-16T11:22:00Z", "host": "lab-ai-01", "user": "analyst", "event": {"action": "model.request"}, "prompt": "What is an AWS access key?"}

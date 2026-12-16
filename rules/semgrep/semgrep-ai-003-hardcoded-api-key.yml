@@ -1,0 +1,33 @@
+rules:
+  - id: semgrep-ai-003
+    languages:
+      - python
+    severity: ERROR
+    message: >-
+      A credential-looking value is hardcoded in an AI client module. Move it to
+      an environment variable or secret manager, and rotate it if it was ever
+      committed.
+    metadata:
+      title: Hard-coded API key in an AI client module
+      description: >-
+        Flags assignments to common credential names with a long literal value.
+        Plain language: a key is written directly in code, where it ends up in
+        git history, logs and container images.
+      author: defender-content-pack contributors
+      date: 2026-12-16
+      level: high
+      status: experimental
+      references:
+        - https://attack.mitre.org/techniques/T1552/001/
+        - https://cwe.mitre.org/data/definitions/798.html
+      falsepositives:
+        - A public, non-secret identifier such as a Stripe publishable key
+        - A test constant that is clearly marked as fake and never used against a live service
+      tags:
+        - ai-app
+        - secrets
+      attack:
+        - T1552.001
+      license: DRL-1.1
+    patterns:
+      - pattern-regex: (?i)\b(api_key|secret_key|access_token|auth_token|password)\s*=\s*["'][A-Za-z0-9_\-]{16,}["']

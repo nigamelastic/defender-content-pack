@@ -1,0 +1,4 @@
+# Synthetic snippet for fixture testing. It is plain text and is never imported or executed.
+allowed_tools = []
+tools = "all"
+tool_permissions = ["*"]

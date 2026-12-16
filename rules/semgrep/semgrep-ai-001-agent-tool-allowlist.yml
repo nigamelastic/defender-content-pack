@@ -1,0 +1,33 @@
+rules:
+  - id: semgrep-ai-001
+    languages:
+      - python
+    severity: WARNING
+    message: >-
+      The agent's tool allowlist is empty or set to all tools. An agent with
+      every tool enabled can be steered by untrusted input into shell, file or
+      network actions. Give it the smallest set of tools the task needs.
+    metadata:
+      title: Agent tool allowlist missing or set to all
+      description: >-
+        Flags agent configuration where the tool allowlist is an empty list or
+        the string all/star. Plain language: the agent can use every tool,
+        including powerful ones, instead of a short reviewed list.
+      author: defender-content-pack contributors
+      date: 2026-12-16
+      level: medium
+      status: experimental
+      references:
+        - https://attack.mitre.org/techniques/T1548/
+        - https://semgrep.dev/docs/writing-rules/rule-syntax
+      falsepositives:
+        - A local research agent that intentionally runs with all tools in a sandbox
+        - Configuration for a test double that never executes tools
+      tags:
+        - ai-app
+        - agent
+      attack:
+        - T1548
+      license: DRL-1.1
+    patterns:
+      - pattern-regex: (?i)\b(allowed_tools|tool_allowlist|tool_permissions|tools)\s*=\s*(\[\]|\[["']\*["']\]|["']all["']|["']\*["'])

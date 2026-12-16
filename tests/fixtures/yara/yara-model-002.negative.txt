@@ -1,0 +1,3 @@
+SYNTHETIC FIXTURE - this is plain text, not a real model file.
+
+{"chat_template": "{% for message in messages %}{{ message['content'] }}{% endfor %}", "model_type": "demo"}
