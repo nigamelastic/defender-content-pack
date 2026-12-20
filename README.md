@@ -1,5 +1,8 @@
 # defender-content-pack
 
+[![CI](https://github.com/nigamelastic/defender-content-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/nigamelastic/defender-content-pack/actions/workflows/ci.yml)
+[![License: DRL-1.1 | Apache-2.0 | CC-BY-4.0](https://img.shields.io/badge/license-DRL--1.1%20%7C%20Apache--2.0%20%7C%20CC--BY--4.0-blue)](LICENSE)
+
 **Ready-to-use detection rules for AI-era apps.**
 
 A free library of Sigma, YARA, Semgrep, Nuclei and CI checks for the threats
