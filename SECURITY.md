@@ -47,3 +47,26 @@ changelog; there is no guarantee of a particular timeline.
 Good-faith research that stays on systems you own or are authorized to test,
 and that does not access other people's data, is welcome. Please give us a
 reasonable chance to fix the issue before public disclosure.
+
+## Repository hardening
+
+Layered controls on this repository:
+
+- Secret scanning and push protection on GitHub: a credential is blocked before it lands.
+- Dependabot alerts and security updates keep dependencies current; every
+  dependency pull request is reviewed by the maintainer.
+- CodeQL code scanning runs on the default branch and on pull requests.
+- Branch protection on `main` requires a pull request, one maintainer
+  approval, code-owner review, passing CI, conversation resolution and linear
+  history. Force pushes and deletions are blocked.
+- GitHub Actions are pinned to full commit SHAs, the workflow token is
+  read-only, and the workflow cannot approve pull requests.
+- The test suite blocks every non-loopback network connection and scans the
+  content for credentials, banned phrases and executable fixtures.
+
+To audit dependencies locally:
+
+```bash
+pip install -e ".[audit]"
+make audit
+```

@@ -6,7 +6,16 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- Pinned GitHub Actions to full commit SHAs and enabled SHA pinning as a
+  repository requirement; added a job timeout, concurrency cancellation and
+  `persist-credentials: false` to the CI checkout.
+- Enabled Dependabot alerts and security updates, CodeQL default setup and the
+  remaining secret-scanning options on the repository.
+- Merged the Dependabot updates for `actions/checkout` v7 and
+  `actions/setup-python` v7.
+- Added an `audit` extra and `make audit` for `pip-audit`.
 
 ## [0.1.0] - 2026-12-16
 

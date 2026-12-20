@@ -1,4 +1,4 @@
-.PHONY: install lint format format-check type test validate catalog check
+.PHONY: install lint format format-check type test validate catalog audit check
 
 install:
 	pip install -e ".[dev]"
@@ -23,5 +23,8 @@ validate:
 
 catalog:
 	python -m contentpack index --out CATALOG.md
+
+audit:
+	pip-audit --progress-spinner off
 
 check: lint format-check type test validate

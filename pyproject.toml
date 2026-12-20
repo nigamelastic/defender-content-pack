@@ -38,6 +38,9 @@ dev = [
 integrations = [
   "yara-python>=4.5",
 ]
+audit = [
+  "pip-audit>=2.7",
+]
 
 [project.scripts]
 contentpack = "contentpack.cli:main"
