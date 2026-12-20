@@ -59,8 +59,9 @@ Layered controls on this repository:
 - Branch protection on `main` requires a pull request, one maintainer
   approval, code-owner review, passing CI, conversation resolution and linear
   history. Force pushes and deletions are blocked.
-- GitHub Actions are pinned to full commit SHAs, the workflow token is
-  read-only, and the workflow cannot approve pull requests.
+- GitHub Actions are pinned to full commit SHAs and restricted to
+  GitHub-owned actions, the workflow token is read-only, and the workflow
+  cannot approve pull requests.
 - The test suite blocks every non-loopback network connection and scans the
   content for credentials, banned phrases and executable fixtures.
 

@@ -16,6 +16,8 @@ All notable changes are documented here. The format follows
 - Merged the Dependabot updates for `actions/checkout` v7 and
   `actions/setup-python` v7.
 - Added an `audit` extra and `make audit` for `pip-audit`.
+- Restricted repository Actions to GitHub-owned actions, on top of the
+  existing SHA-pinning requirement.
 
 ## [0.1.0] - 2026-12-16
 
